@@ -1,0 +1,41 @@
+name: Feature request
+description: Propose a change that fits a single-file, stdlib-only design
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Features should respect RULES.md: no synthetic wicks, no new dependencies,
+        and new modes must not change existing mode output.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / gap
+      description: What real gap does this address? Link code, README, or an issue if you can.
+      placeholder: e.g. fetch_days() raises KeyError when GraphQL returns errors
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Smallest change that would help. Keep generate_chart.py single-file and stdlib-only.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional. What else did you try or reject?
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints acknowledged
+      options:
+        - label: No third-party dependencies
+          required: true
+        - label: No invented intraday OHLC / synthetic wicks
+          required: true
+        - label: Existing modes must stay byte-stable unless intentionally versioned
+          required: true
