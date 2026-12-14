@@ -131,7 +131,7 @@ def render(cd, path, mode):
 
     if mode == "year":
         tf_label = "1W · LAST 52W"
-        sum_label = ("YTD", f"{total:,}")
+        sum_label = ("52W", f"{total:,}")
     elif mode == "daily":
         tf_label = f"1D · {DAILY_W}D TOTAL · LAST {n}D"
         sum_label = (f"{n}D", f"{total:,}")
@@ -144,7 +144,7 @@ def render(cd, path, mode):
     s.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="14" fill="{BG}" stroke="{FRAME}"/>')
 
     # header
-    s.append(f'<text x="{PL+8}" y="34" font-family="{SANS}" font-size="13" font-weight="700" letter-spacing="1.2" fill="{TEXT}">{GH_USER.upper()} · COMMITS'
+    s.append(f'<text x="{PL+8}" y="34" font-family="{SANS}" font-size="13" font-weight="700" letter-spacing="1.2" fill="{TEXT}">{GH_USER.upper()} · CONTRIBUTIONS'
              f'<tspan fill="{SUB}" font-weight="500" letter-spacing="0.6">  {tf_label}</tspan></text>')
     price_str = str(last["c"])
     s.append(f'<text x="{PL+8}" y="70" font-family="{MONO}" font-size="32" font-weight="800" fill="{GREEN if up else RED}" letter-spacing="-0.5">{price_str}</text>')

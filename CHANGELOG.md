@@ -44,6 +44,9 @@ automation.
   so the chart stays a pure price/volume view.
 - Daily mode price switched from raw day total to trailing 7-day total so
   off-days do not collapse the series into a bar chart.
+- Chart labels only: year-mode sum tag `YTD` → `52W` (rolling 52 weeks, not
+  calendar YTD); header `COMMITS` → `CONTRIBUTIONS` (contribution-calendar
+  total). No math or fetch changes.
 
 ### Notes
 

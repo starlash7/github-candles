@@ -32,7 +32,7 @@ Featured in [awesome-github-profile-readme](https://github.com/abhisheknaiidu/aw
 | 🔴 Red candle | You committed less |
 | Volume bars | Raw commit count |
 | Last-price tag | Your latest period's commits |
-| `YTD` / `MTD` | Total contributions in range |
+| `52W` / `MTD` | Total contributions in range |
 
 Exchange-grade UI: OHLC readout, right-side price axis, last-price line, Binance-style palette. No stats cards. No trophies. Just price action.
 
