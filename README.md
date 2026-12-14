@@ -6,6 +6,8 @@
 
 Every commit is a trade. Every week prints a candle. Green weeks you shipped, red weeks you didn't.
 
+Featured in [awesome-github-profile-readme](https://github.com/abhisheknaiidu/awesome-github-profile-readme) (Tools).
+
 <img src="chart-year.svg" width="100%" alt="52-week contribution candlestick chart"/>
 
 *52-week view — one candle per week, rolling year*
@@ -30,7 +32,7 @@ Every commit is a trade. Every week prints a candle. Green weeks you shipped, re
 | 🔴 Red candle | You committed less |
 | Volume bars | Raw commit count |
 | Last-price tag | Your latest period's commits |
-| `YTD` / `MTD` | Total contributions in range |
+| `52W` / `MTD` | Total contributions in range |
 
 Exchange-grade UI: OHLC readout, right-side price axis, last-price line, Binance-style palette. No stats cards. No trophies. Just price action.
 
@@ -88,6 +90,12 @@ The default token sees what your profile shows. Enable "Private contributions" i
 
 **Can I use it outside the profile repo?**
 Yes — set `GH_USER` env to any username.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, local checks, and PR conventions.
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Release history is in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
