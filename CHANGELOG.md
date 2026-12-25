@@ -8,6 +8,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Automated daily `chart: YYYY-MM-DD` commits that only refresh SVG assets are
 omitted from this log.
 
+## [Unreleased]
+
+### Added
+
+- `eval/`: five pass/fail cases run by `python3 eval/run.py` and the `check`
+  workflow, including real-browser layout checks and 360/390/1280 px
+  screenshots.
+- Eval and large-task rules in `RULES.md`; `AGENTS.md` and `CLAUDE.md` point
+  coding agents to it.
+
+### Changed
+
+- An unknown `MODE` now stops with an error. It used to draw the month chart.
+
+### Fixed
+
+- A failed GitHub request (HTTP error, no network, timeout, unknown user, rate
+  limit) stops with a one-line reason instead of a traceback, and the request
+  has a 30-second limit. The previous chart is kept.
+- Long user names no longer overlap the OHLC readout. Other charts are
+  byte-identical.
+
 ## [1.0.0] - 2026-12-14
 
 First tagged release. Captures the feature set that has been running on `main`

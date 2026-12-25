@@ -64,6 +64,16 @@ for m in ("year", "month", "daily"):
 PY
 ```
 
+Then run the evals, which CI also runs. They need Chrome (set `CHROME_PATH` if
+it is not found) and must end with 0 failed and 0 not run:
+
+```bash
+python3 eval/run.py
+```
+
+For new behavior, commit the eval cases before the code (see
+[eval/README.md](eval/README.md)).
+
 If you change chart behavior, also open the SVGs and check them visually
 (exchange-style dark palette, no invented wicks — see RULES.md).
 
@@ -72,7 +82,8 @@ If you change chart behavior, also open the SVGs and check them visually
 | Path | Role |
 |------|------|
 | `generate_chart.py` | All chart logic (keep single-file, stdlib-only) |
-| `.github/workflows/check.yml` | PR CI: render all modes with mock data, validate SVG |
+| `eval/` | Pass/fail cases that define done (`python3 eval/run.py`) |
+| `.github/workflows/check.yml` | PR CI: render all modes with mock data, validate SVG, run the evals |
 | `.github/workflows/chart.yml` | Daily/self-update job on `main` (do not break this) |
 | `decisions/` | Dated TSV decision log for material choices |
 | `RULES.md` | Working rules for humans and coding agents |
@@ -92,6 +103,7 @@ If you change chart behavior, also open the SVGs and check them visually
 ### Suggested PR checklist
 
 - [ ] `check`-equivalent local render + SVG parse passed for `year` / `month` / `daily`
+- [ ] `python3 eval/run.py`: 0 failed, 0 not run
 - [ ] Existing modes unchanged unless the PR intentionally updates them
 - [ ] No mock-generated charts committed
 - [ ] Decision log updated when the change is material
