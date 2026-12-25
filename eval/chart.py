@@ -1,0 +1,35 @@
+"""Load generate_chart.py with a fixed date so every eval run sees the same input."""
+import datetime, importlib.util, pathlib, tempfile, types
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+class NotRun(Exception):
+    """Raised by a case that cannot run here, e.g. no browser. Never counts as a pass."""
+
+def load_chart(today="2026-12-24", mode="year", user="octocat", token=""):
+    spec = importlib.util.spec_from_file_location("generate_chart", ROOT / "generate_chart.py")
+    chart = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(chart)
+
+    class FixedDate(datetime.date):
+        @classmethod
+        def today(cls): return cls.fromisoformat(today)
+
+    chart.datetime = types.SimpleNamespace(date=FixedDate, timedelta=datetime.timedelta)
+    chart.MODE, chart.GH_USER, chart.GH_TOKEN = mode, user, token
+    return chart
+
+def render_svg(days=None, **options):
+    """Run the real main() and return the SVG text. `days` replaces the mock series."""
+    chart = load_chart(**options)
+    if days is not None: chart.mock_days = lambda: days
+    with tempfile.TemporaryDirectory() as tmp:
+        chart.OUT = f"{tmp}/chart.svg"
+        chart.main()
+        return pathlib.Path(chart.OUT).read_text()
+
+def make_days(count, last="2026-12-24", length=365):
+    """`count` is a number, or a function of the day index."""
+    end = datetime.date.fromisoformat(last)
+    return [((end - datetime.timedelta(days=length-1-i)).isoformat(),
+             count(i) if callable(count) else count) for i in range(length)]
