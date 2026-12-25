@@ -35,7 +35,7 @@ def fetch_days():
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)
     except OSError as e:  # HTTP error, no network, timeout
-        sys.exit(f"GitHub API request failed: {e}")
+        sys.exit(f"GitHub API request failed: {e}. Check GH_TOKEN and the network")
     except ValueError:
         sys.exit("GitHub API did not return JSON")
     user = (data.get("data") or {}).get("user")
@@ -133,8 +133,9 @@ def render(cd, path, mode):
     last  = cd[-1]
     prevc = cd[-2]["c"] if n >= 2 else last["o"]
     chg   = last["c"] - prevc
-    pct   = (chg/prevc*100) if prevc else 0.0
     up    = chg >= 0
+    pct   = "NEW" if chg and not prevc else f"{chg/max(prevc,1)*100:+.1f}%"  # no percentage from zero
+    pill_t = f"{chg:+} ({pct})"
     lc    = GREEN if last["c"] >= last["o"] else RED
     total = sum(c["v"] for c in cd)
 
@@ -158,21 +159,20 @@ def render(cd, path, mode):
     need  = sum(14.2 if ch in "MW" else 10.5 for ch in name) + 8*len(f" · CONTRIBUTIONS {tf_label}")
     k     = min(1, room/need)
     fit   = f' textLength="{room}"' if k < 1 else ""
-    s.append(f'<text x="{PL+8}" y="34" font-family="{SANS}" font-size="{13*k:.3g}" font-weight="700" letter-spacing="{1.2*k:.2g}" fill="{TEXT}"{fit}>{name} · CONTRIBUTIONS'
+    s.append(f'<text class="wide" x="{PL+8}" y="34" font-family="{SANS}" font-size="{13*k:.3g}" font-weight="700" letter-spacing="{1.2*k:.2g}" fill="{TEXT}"{fit}>{name} · CONTRIBUTIONS'
              f'<tspan fill="{SUB}" font-weight="500" letter-spacing="{0.6*k:.2g}">  {tf_label}</tspan></text>')
     price_str = str(last["c"])
-    s.append(f'<text x="{PL+8}" y="70" font-family="{MONO}" font-size="32" font-weight="800" fill="{GREEN if up else RED}" letter-spacing="-0.5">{price_str}</text>')
+    s.append(f'<text class="wide" x="{PL+8}" y="70" font-family="{MONO}" font-size="32" font-weight="800" fill="{GREEN if up else RED}" letter-spacing="-0.5">{price_str}</text>')
     pill_x = PL + 8 + len(price_str)*20 + 14
-    pill_t = f'{"+" if up else ""}{chg} ({"+" if up else ""}{pct:.1f}%)'
     pill_w = len(pill_t)*7.4 + 20
-    s.append(f'<rect x="{pill_x}" y="50" width="{pill_w:.0f}" height="24" rx="6" fill="{GREEN if up else RED}" opacity="0.14"/>')
-    s.append(f'<text x="{pill_x+pill_w/2:.0f}" y="66" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="700" fill="{GREEN if up else RED}">{pill_t}</text>')
-    s.append(f'<text x="{rx}" y="34" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="0.3">'
+    s.append(f'<rect class="wide" x="{pill_x}" y="50" width="{pill_w:.0f}" height="24" rx="6" fill="{GREEN if up else RED}" opacity="0.14"/>')
+    s.append(f'<text class="wide" x="{pill_x+pill_w/2:.0f}" y="66" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="700" fill="{GREEN if up else RED}">{pill_t}</text>')
+    s.append(f'<text class="wide" x="{rx}" y="34" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="0.3">'
              f'<tspan fill="{SUB}">O</tspan> <tspan fill="{lc}">{last["o"]}</tspan>'
              f'  <tspan fill="{SUB}">H</tspan> <tspan fill="{lc}">{last["h"]}</tspan>'
              f'  <tspan fill="{SUB}">L</tspan> <tspan fill="{lc}">{last["l"]}</tspan>'
              f'  <tspan fill="{SUB}">C</tspan> <tspan fill="{lc}">{last["c"]}</tspan></text>')
-    s.append(f'<text x="{rx}" y="54" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="0.3">'
+    s.append(f'<text class="wide" x="{rx}" y="54" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="0.3">'
              f'<tspan fill="{SUB}">{sum_label[0]}</tspan> <tspan fill="{TEXT}">{sum_label[1]}</tspan>'
              f'  <tspan fill="{SUB}">CANDLES</tspan> <tspan fill="{TEXT}">{n}</tspan></text>')
     s.append(f'<line x1="{PL}" y1="{HEAD-6}" x2="{W-PL}" y2="{HEAD-6}" stroke="{FRAME}" stroke-width="1"/>')
@@ -184,14 +184,14 @@ def render(cd, path, mode):
     for tv in ticks:
         gy = y(tv)
         s.append(f'<line x1="{PL}" y1="{gy:.1f}" x2="{PL+plot_w}" y2="{gy:.1f}" stroke="{GRID}" stroke-width="1"/>')
-        s.append(f'<text x="{W-AXIS_W+10}" y="{gy+3.5:.1f}" font-family="{MONO}" font-size="10.5" fill="{SUB}">{tv:.0f}</text>')
+        s.append(f'<text class="wide" x="{W-AXIS_W+10}" y="{gy+3.5:.1f}" font-family="{MONO}" font-size="10.5" fill="{SUB}">{tv:.0f}</text>')
     s.append(f'<line x1="{W-AXIS_W}" y1="{HEAD-6}" x2="{W-AXIS_W}" y2="{vol_top+VOL_H}" stroke="{AXIS}" stroke-width="1"/>')
 
     # last price tag
     ly = y(last["c"])
     s.append(f'<line x1="{PL}" y1="{ly:.1f}" x2="{W-AXIS_W}" y2="{ly:.1f}" stroke="{lc}" stroke-width="1" stroke-dasharray="2 4" opacity="0.55"/>')
-    s.append(f'<rect x="{W-AXIS_W+4}" y="{ly-10:.1f}" width="{AXIS_W-14}" height="20" rx="5" fill="{lc}"/>')
-    s.append(f'<text x="{W-AXIS_W+4+(AXIS_W-14)/2}" y="{ly+3.8:.1f}" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="800" fill="{BG}">{last["c"]}</text>')
+    s.append(f'<rect class="wide" x="{W-AXIS_W+4}" y="{ly-10:.1f}" width="{AXIS_W-14}" height="20" rx="5" fill="{lc}"/>')
+    s.append(f'<text class="wide" x="{W-AXIS_W+4+(AXIS_W-14)/2}" y="{ly+3.8:.1f}" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="800" fill="{BG}">{last["c"]}</text>')
 
     # candles
     for i, c in enumerate(cd):
@@ -202,25 +202,53 @@ def render(cd, path, mode):
         s.append(f'<rect x="{cx-bw/2:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{bot-top:.1f}" rx="1" fill="{col}"/>')
 
     # volume
-    s.append(f'<text x="{PL+8}" y="{vol_top+11}" font-family="{MONO}" font-size="10" letter-spacing="0.5" fill="{SUB}">VOL <tspan fill="{lc}">{last["v"]}</tspan></text>')
+    s.append(f'<text class="wide" x="{PL+8}" y="{vol_top+11}" font-family="{MONO}" font-size="10" letter-spacing="0.5" fill="{SUB}">VOL <tspan fill="{lc}">{last["v"]}</tspan></text>')
     for i, c in enumerate(cd):
         cx, col = x(i), (GREEN if c["c"] >= c["o"] else RED)
         vh = (c["v"]/vmax)*(VOL_H-16)
         s.append(f'<rect x="{cx-bw/2:.1f}" y="{vol_top+VOL_H-vh:.1f}" width="{bw:.1f}" height="{max(vh,1):.1f}" rx="1" fill="{col}" opacity="{0.7 if mode == "daily" else 0.42}"/>')
 
     # x labels
-    if mode == "year" or mode == "daily":
-        seen = set()
+    if mode == "month":
+        labels = [(x(i), f'{c["key"].day:02d}') for i, c in enumerate(cd) if c["key"].day in (1,5,10,15,20,25,30)]
+    else:
+        labels, seen = [], set()
         for i, c in enumerate(cd):
             m = c["key"].strftime("%b").upper()
             if c["key"].day <= (7 if mode == "year" else 1) and m not in seen:
                 seen.add(m)
-                s.append(f'<text x="{x(i):.1f}" y="{H-12}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{SUB}">{m}</text>')
-    else:
-        for i, c in enumerate(cd):
-            d = c["key"].day
-            if d in (1,5,10,15,20,25,30):
-                s.append(f'<text x="{x(i):.1f}" y="{H-12}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{SUB}">{d:02d}</text>')
+                labels.append((x(i), m))
+    for lx, t in labels:
+        s.append(f'<text class="wide" x="{lx:.1f}" y="{H-12}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{SUB}">{t}</text>')
+
+    # phone text: replaces the desktop text when the image is shown narrower than 640px
+    def text(tx, ty, t, fill, anchor="start", size=23, more=f'font-family="{MONO}"'):
+        s.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}" font-size="{size}" fill="{fill}" {more}>{t}</text>')
+    def short(v): return f"{v:.0f}" if v < 9999.5 else f"{v/1000:.0f}K"
+    s.append('<style>@media (max-width:640px){.wide{display:none}.phone{display:inline}}</style>')
+    s.append('<g class="phone" display="none">')
+    bold, char_w = f'font-family="{SANS}" font-weight="700"', 23*0.6
+    room  = W - 2*(PL+8)
+    name_w = sum(23 if ch in "MW" else 17 for ch in name)
+    side_w = 14.5*len(tf_label) + 12
+    title, title_w = name, name_w
+    if name_w + 210 + side_w <= room: title, title_w = f"{name} · CONTRIBUTIONS", name_w + 210
+    if title_w > room: bold += f' textLength="{room}" lengthAdjust="spacingAndGlyphs"'
+    text(PL+8, 34, title, TEXT, more=bold)
+    if title_w + side_w <= room: text(W-PL-8, 34, tf_label, SUB, "end", more=f'font-family="{SANS}"')
+    text(PL+8, 72, price_str, GREEN if up else RED, size=34, more=f'font-family="{MONO}" font-weight="800"')
+    px, pw = PL + 8 + len(price_str)*20.4 + 14, len(pill_t)*char_w + 20
+    s.append(f'<rect x="{px:.1f}" y="46" width="{pw:.1f}" height="32" rx="6" fill="{GREEN if up else RED}" opacity="0.14"/>')
+    text(px + pw/2, 70, pill_t, GREEN if up else RED, "middle", more=f'font-family="{MONO}" font-weight="700"')
+    text(W-PL-8, 70, f'<tspan fill="{SUB}">{sum_label[0]}</tspan> {sum_label[1]}', TEXT, "end")
+    for tv in ticks:
+        ty = max(y(tv) + 8, HEAD + 14)
+        if abs(ty - 8 - ly) > 28: text(W-AXIS_W/2, ty, short(tv), SUB, "middle")
+    s.append(f'<rect x="{W-AXIS_W+2}" y="{ly-16:.1f}" width="{AXIS_W-4}" height="32" rx="5" fill="{lc}"/>')
+    text(W-AXIS_W/2, ly + 8, short(last["c"]), BG, "middle", more=f'font-family="{MONO}" font-weight="800"')
+    text(PL+8, vol_top + 10, f'VOL <tspan fill="{lc}">{last["v"]}</tspan>', SUB)
+    for lx, t in labels: text(max(lx, PL + 4 + len(t)*char_w/2), H-9, t, SUB, "middle")
+    s.append('</g>')
 
     s.append('</svg>')
     with open(path,"w") as f: f.write("\n".join(s))

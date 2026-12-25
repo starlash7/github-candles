@@ -29,3 +29,45 @@ def take_screenshot(html, width, height, path):
     path.unlink(missing_ok=True)
     open_page(html, f"--window-size={width},{height}", f"--screenshot={path}")
     return path.exists() and path.stat().st_size > 5000
+
+# Each chart sits in an iframe as wide as the image would be, so its media queries see that width.
+# Text over the watermark and axis numbers under the last-price tag are part of the design,
+# so only the header, the month/day labels and the tag's own number are compared.
+MEASURE = """<pre id="result"></pre><script>
+const hit = (a, b) => a.x < b.x + b.width - .5 && b.x < a.x + a.width - .5 && a.y < b.y + b.height - .5 && b.y < a.y + a.height - .5;
+onload = () => {
+  const out = {};
+  for (const frame of document.querySelectorAll('iframe')) {
+    const doc = frame.contentDocument, svg = doc.querySelector('svg'), box = svg.viewBox.baseVal;
+    const shown = e => e.getClientRects().length > 0;
+    const bad = [], items = [], texts = [], scale = svg.getBoundingClientRect().width / box.width;
+    let smallest = Infinity;
+    for (const t of svg.querySelectorAll('text')) {
+      if (t.getAttribute('opacity') || !shown(t)) continue;
+      const b = t.getBBox(), y = +t.getAttribute('y'), name = t.textContent.trim();
+      texts.push(name);
+      smallest = Math.min(smallest, parseFloat(doc.defaultView.getComputedStyle(t).fontSize) * scale);
+      if (b.x < 0 || b.y < 0 || b.x + b.width > box.width || b.y + b.height > box.height) bad.push('outside: ' + name);
+      const row = y < 82 ? 'header' : y > box.height - 20 ? 'labels' : null;
+      if (row) items.push({row, name, b});
+    }
+    items.forEach((p, i) => items.slice(i + 1).forEach(q => {
+      if (p.row === q.row && hit(p.b, q.b)) bad.push(p.name + ' <> ' + q.name);
+    }));
+    for (const tag of svg.querySelectorAll('rect[rx="5"], rect[rx="6"]')) {
+      const text = tag.nextElementSibling;
+      if (shown(tag) && text.getBBox().width > tag.getBBox().width) bad.push('wider than its box: ' + text.textContent);
+    }
+    out[frame.id] = {bad, texts, smallest: Math.round(smallest * 100) / 100};
+  }
+  document.getElementById('result').textContent = JSON.stringify(out);
+};
+</script>"""
+
+def measure_charts(charts, width):
+    """{name: {bad: [layout problems], texts: [visible text], smallest: px}} at `width` px wide."""
+    frames = ""
+    for name, svg in charts.items():
+        page = "<style>body{margin:0}svg{width:100%;height:auto;display:block}</style>" + svg
+        frames += f'<iframe id="{name}" width="{width}" height="{round(width*430/920)}" srcdoc="{html_text.escape(page)}"></iframe>'
+    return read_json(frames + MEASURE)

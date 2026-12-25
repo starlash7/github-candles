@@ -33,8 +33,9 @@ Featured in [awesome-github-profile-readme](https://github.com/abhisheknaiidu/aw
 | Volume bars | Raw commit count |
 | Last-price tag | Your latest period's commits |
 | `52W` / `MTD` | Total contributions in range |
+| `NEW` | Up from zero, so there is no percentage |
 
-Exchange-grade UI: OHLC readout, right-side price axis, last-price line, Binance-style palette. No stats cards. No trophies. Just price action.
+Exchange-grade UI: OHLC readout, right-side price axis, last-price line, Binance-style palette. On phones the text grows so it stays readable. No stats cards. No trophies. Just price action.
 
 ## Quick start (2 minutes)
 
