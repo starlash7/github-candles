@@ -33,3 +33,18 @@ def make_days(count, last="2026-12-24", length=365):
     end = datetime.date.fromisoformat(last)
     return [((end - datetime.timedelta(days=length-1-i)).isoformat(),
              count(i) if callable(count) else count) for i in range(length)]
+
+LONGEST_NAME = "w" * 39  # GitHub allows 39 characters
+
+def make_charts():
+    """Every mode with ordinary and extreme accounts, as {name: svg}."""
+    charts, busy = {}, make_days(lambda i: 900 + i % 7 * 90)
+    for mode in ("year", "month", "daily"):
+        charts[f"{mode}-normal"] = render_svg(mode=mode)
+        charts[f"{mode}-no-activity"] = render_svg(make_days(0), mode=mode)
+        charts[f"{mode}-very-busy"] = render_svg(busy, mode=mode)
+        charts[f"{mode}-longest-name"] = render_svg(mode=mode, user=LONGEST_NAME)
+        charts[f"{mode}-long-name-very-busy"] = render_svg(busy, mode=mode, user="the-quick-brown-fox-jumps-over")
+    charts["month-first-day"] = render_svg(make_days(3, last="2026-12-01"), mode="month", today="2026-12-01")
+    charts["month-31-days"] = render_svg(make_days(lambda i: i % 12, last="2026-12-31"), mode="month", today="2026-12-31")
+    return charts

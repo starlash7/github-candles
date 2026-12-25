@@ -51,6 +51,8 @@ def run():
         answers[f"{name}: stops with a one-line reason instead of a traceback"] = \
             bool(message) and reason in message and "\n" not in message
         answers[f"{name}: previous chart untouched"] = untouched
+        if name in ("HTTP 401", "no network"):  # issue 3
+            answers[f"{name}: says to check GH_TOKEN and the network"] = "GH_TOKEN" in (message or "") and "network" in (message or "")
         answers[f"{name}: token not printed"] = TOKEN not in (message or "")
     answers["the request has a time limit"] = bool(timeout)
     return answers
