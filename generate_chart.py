@@ -5,7 +5,7 @@ MODE=month: daily candles, current month session.
 MODE=daily: 180 daily candles, price = trailing 7-day total.
 Zero config in Actions: GH_USER auto = repo owner.
 """
-import os, json, datetime, urllib.request
+import os, sys, json, datetime, urllib.request
 
 GH_USER  = os.environ.get("GH_USER", "octocat")
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
@@ -31,10 +31,19 @@ def fetch_days():
     req = urllib.request.Request("https://api.github.com/graphql",
         data=json.dumps(q).encode(),
         headers={"Authorization": f"bearer {GH_TOKEN}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req) as r:
-        data = json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+    except OSError as e:  # HTTP error, no network, timeout
+        sys.exit(f"GitHub API request failed: {e}")
+    except ValueError:
+        sys.exit("GitHub API did not return JSON")
+    user = (data.get("data") or {}).get("user")
+    if data.get("errors") or not user:
+        reasons = "; ".join(e["message"] for e in data.get("errors") or []) or "no such user"
+        sys.exit(f"GitHub API returned no contributions for {GH_USER!r}: {reasons}")
     return sorted((d["date"], d["contributionCount"])
-        for w in data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+        for w in user["contributionsCollection"]["contributionCalendar"]["weeks"]
         for d in w["contributionDays"])
 
 def mock_days():
@@ -143,9 +152,14 @@ def render(cd, path, mode):
     s = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">']
     s.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="14" fill="{BG}" stroke="{FRAME}"/>')
 
-    # header
-    s.append(f'<text x="{PL+8}" y="34" font-family="{SANS}" font-size="13" font-weight="700" letter-spacing="1.2" fill="{TEXT}">{GH_USER.upper()} · CONTRIBUTIONS'
-             f'<tspan fill="{SUB}" font-weight="500" letter-spacing="0.6">  {tf_label}</tspan></text>')
+    # header (a long name shrinks to stay clear of the OHLC readout; widths are px per character)
+    name, rx = GH_USER.upper(), W - AXIS_W - 12
+    room  = rx - (PL+8) - 12 - 7*len("O  H  L  C " + "".join(str(last[k]) for k in "ohlc"))
+    need  = sum(14.2 if ch in "MW" else 10.5 for ch in name) + 8*len(f" · CONTRIBUTIONS {tf_label}")
+    k     = min(1, room/need)
+    fit   = f' textLength="{room}"' if k < 1 else ""
+    s.append(f'<text x="{PL+8}" y="34" font-family="{SANS}" font-size="{13*k:.3g}" font-weight="700" letter-spacing="{1.2*k:.2g}" fill="{TEXT}"{fit}>{name} · CONTRIBUTIONS'
+             f'<tspan fill="{SUB}" font-weight="500" letter-spacing="{0.6*k:.2g}">  {tf_label}</tspan></text>')
     price_str = str(last["c"])
     s.append(f'<text x="{PL+8}" y="70" font-family="{MONO}" font-size="32" font-weight="800" fill="{GREEN if up else RED}" letter-spacing="-0.5">{price_str}</text>')
     pill_x = PL + 8 + len(price_str)*20 + 14
@@ -153,7 +167,6 @@ def render(cd, path, mode):
     pill_w = len(pill_t)*7.4 + 20
     s.append(f'<rect x="{pill_x}" y="50" width="{pill_w:.0f}" height="24" rx="6" fill="{GREEN if up else RED}" opacity="0.14"/>')
     s.append(f'<text x="{pill_x+pill_w/2:.0f}" y="66" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="700" fill="{GREEN if up else RED}">{pill_t}</text>')
-    rx = W - AXIS_W - 12
     s.append(f'<text x="{rx}" y="34" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="0.3">'
              f'<tspan fill="{SUB}">O</tspan> <tspan fill="{lc}">{last["o"]}</tspan>'
              f'  <tspan fill="{SUB}">H</tspan> <tspan fill="{lc}">{last["h"]}</tspan>'
@@ -213,6 +226,8 @@ def render(cd, path, mode):
     with open(path,"w") as f: f.write("\n".join(s))
 
 def main():
+    if MODE not in ("year", "month", "daily"):
+        sys.exit(f"unknown MODE {MODE!r}: use year, month or daily")
     days = fetch_days() if GH_TOKEN else mock_days()
     today = datetime.date.today()
     if MODE == "year":
