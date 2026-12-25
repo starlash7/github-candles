@@ -1,0 +1,8 @@
+ts	phase	decision	why	evidence	result
+2026-12-25	approve	Enlarge phone text, label a rise from 0 as NEW, close #3	Open items in 2026-12-25-eval-rules.tsv	user reply 2026-12-25	approved by user
+2026-12-25	plan	Bar: all text at least 8 px on a 360 px screen, key numbers kept, desktop byte-identical	Measured 3.57 px before the change	eval cases 02, 06, 07	verified
+2026-12-25	implement	Second text layer switched by a media query inside the SVG	One size cannot serve both 328 px and 920 px; candles stay shared	generate_chart.py phone text; raw.githubusercontent.com allows inline style	verified in Chrome
+2026-12-25	implement	Phones drop OHLC, candle count and, for long names, CONTRIBUTIONS or the timeframe	There is no room at 8 px	out/eval/readme-360.png	verified visually
+2026-12-25	eval	Month hash in case 02 changed	The mock month rises from 0 to 18, so its badge now says NEW	diff vs main: only the badge box and its text differ	verified
+2026-12-25	verify	Evals on GitHub Actions (open in 2026-12-25-eval-rules.tsv)	First run was PR 8	https://github.com/starlash7/github-candles/pull/8	5/5 passed
+2026-12-25	verify	Phone text in Safari and the GitHub app	Only Chrome is available to the evals	none	open

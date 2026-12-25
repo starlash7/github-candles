@@ -17,8 +17,11 @@ The exit code is 0 only when nothing failed and nothing was left unrun.
 | 03-failed-fetch-keeps-last-chart | A failed request gives a reason, keeps the old chart, hides the token | yes |
 | 04-wrong-mode-is-refused | A typo in `MODE` stops instead of drawing another chart | |
 | 05-charts-fit-on-screen | No overlapping or cut-off text in real Chrome; screenshots at 360/390/1280 px | |
+| 06-phone-text-is-readable | All text is at least 8 px at 328 px wide, nothing overlaps | |
+| 07-phone-keeps-the-key-numbers | Phones keep price, change, total, volume; desktops show no phone text | yes |
+| 08-rise-from-zero-says-new | No percentage is printed when the previous value is 0 | yes |
 
-Case 05 needs Chrome. Without it the case is `NOT RUN`, which is not a pass.
+Cases 05, 06 and 07 need Chrome. Without it they are `NOT RUN`, which is not a pass.
 Set `CHROME_PATH` if Chrome is not found. Screenshots go to `out/eval/` (not
 committed).
 
@@ -33,4 +36,4 @@ fix and see it fail.
 
 - Whether the live GitHub API still answers as expected (cases use canned replies)
 - Whether the design looks good: open the screenshots
-- Whether text is large enough to read on a phone
+- Browsers other than Chrome
