@@ -50,6 +50,7 @@ def make_charts():
         charts[f"{mode}-no-activity"] = render_svg(make_days(0), mode=mode)
         charts[f"{mode}-very-busy"] = render_svg(make_days(lambda i: 900 + i % 7 * 90), mode=mode)
         charts[f"{mode}-longest-name"] = render_svg(mode=mode, user=LONGEST_NAME)
+        charts[f"{mode}-long-name-very-busy"] = render_svg(make_days(lambda i: 900 + i % 7 * 90), mode=mode, user="the-quick-brown-fox-jumps-over")
     charts["month-first-day"] = render_svg(make_days(3, last="2026-12-01"), mode="month", today="2026-12-01")
     return charts
 
