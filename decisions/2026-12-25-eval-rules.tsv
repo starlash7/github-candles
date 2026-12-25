@@ -1,0 +1,10 @@
+ts	phase	decision	why	evidence	result
+2026-12-25	plan	Goal: charts never go wrong or break silently. Bar: eval 5/5, 0 not run, existing modes byte-identical. Scope: eval/, rule docs, check.yml, error handling and header in generate_chart.py. Stop: push, PR, merge	RULES.md Large Tasks asks for goal, bar, scope and stops up front	RULES.md; eval/README.md	verified
+2026-12-25	eval	Commit five cases before the fix	Success criteria come before code	eval/run.py on the unchanged code	2/5 passed, 03 04 05 failed
+2026-12-25	implement	Failed fetch exits with one line and a 30s limit	The job log showed only a traceback, and a hung request had no limit	eval case 03; live runs with unknown user, bad token, no network	verified
+2026-12-25	implement	Unknown MODE is an error	A typo silently drew the month chart	eval case 04	verified
+2026-12-25	implement	Shrink the header only when the estimated width exceeds the free space	A 39-character name covered the OHLC readout; shorter names must not change	eval cases 02 and 05	verified visually
+2026-12-25	verify	year/month/daily unchanged	Existing modes must not change	cmp vs main script, mock and real data	byte-identical
+2026-12-25	verify	Evals on GitHub Actions	Fonts and Chrome differ from the local Mac	.github/workflows/check.yml	open
+2026-12-25	verify	Axis text is about 4px tall at 360px width	Fixing it changes the design of every chart	out/eval/readme-360.png	open
+2026-12-25	verify	A rise from 0 is labelled +0.0%	Percent change from zero is undefined; fixing it changes existing output	generate_chart.py pct	open
