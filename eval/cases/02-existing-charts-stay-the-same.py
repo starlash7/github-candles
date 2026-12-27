@@ -1,22 +1,17 @@
 """Adding or fixing something must not change the charts people already embed."""
-import hashlib, re
+import hashlib
 from chart import render_svg
 
-INPUT = "the mock series on 2026-12-24, all three modes, without the phone layer"
+INPUT = "the mock series on 2026-12-24, all three modes"
 EXPECTED = "byte-identical SVG. For an intended design change, update the hash and say why in the commit"
 CRITICAL = True
 
 SHA256 = {
-    "year": "c9171c31df251ff9b72400afd5167a88e2e13d5b38a8b75c3fb3e8a717d1ddf6",
-    "month": "eaf19d222ca85dd2d1b52bf7307729e48fd85251ae3fa979ae6bb679544b1241",
-    "daily": "73060d1c6028bf65a0f45b36ae349b14c94725d5afe876de871359310172daae",
+    "year": "51c17d3b3bd8d7ffcd9c05f7d7df7827870fd6ba5db36c7e7946294547b64cd8",
+    "month": "5db676bd707259c628e065dacf031a0cff78648199aab9f83f8496a5dae682a2",
+    "daily": "4082b2c808b8cb3c82b32eb9778467e7e0be94e0b2b1353f10d16da0fdc42622",
 }
 
-def remove_phone_layer(svg):
-    """The phone text is an addition on top. What is left must be the desktop chart as it was."""
-    svg = re.sub(r'<style>.*?</style>\n<g class="phone".*?</g>\n', "", svg, flags=re.S)
-    return svg.replace(' class="wide"', "")
-
 def run():
-    return {f"{mode}: SVG is byte-identical": hashlib.sha256(remove_phone_layer(render_svg(mode=mode)).encode()).hexdigest() == want
+    return {f"{mode}: SVG is byte-identical": hashlib.sha256(render_svg(mode=mode).encode()).hexdigest() == want
             for mode, want in SHA256.items()}

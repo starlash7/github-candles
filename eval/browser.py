@@ -31,8 +31,7 @@ def take_screenshot(html, width, height, path):
     return path.exists() and path.stat().st_size > 5000
 
 # Each chart sits in an iframe as wide as the image would be, so its media queries see that width.
-# Text over the watermark and axis numbers under the last-price tag are part of the design,
-# so only the header, the month/day labels and the tag's own number are compared.
+# Compared: the header, the month/day labels, and the last-price tag against its own number and all other text.
 MEASURE = """<pre id="result"></pre><script>
 const hit = (a, b) => a.x < b.x + b.width - .5 && b.x < a.x + a.width - .5 && a.y < b.y + b.height - .5 && b.y < a.y + a.height - .5;
 onload = () => {
@@ -41,7 +40,7 @@ onload = () => {
     const doc = frame.contentDocument, svg = doc.querySelector('svg'), box = svg.viewBox.baseVal;
     const shown = e => e.getClientRects().length > 0;
     const bad = [], items = [], texts = [], scale = svg.getBoundingClientRect().width / box.width;
-    let smallest = Infinity;
+    let smallest = Infinity, tagText = null;
     for (const t of svg.querySelectorAll('text')) {
       if (t.getAttribute('opacity') || !shown(t)) continue;
       const b = t.getBBox(), y = +t.getAttribute('y'), name = t.textContent.trim();
@@ -56,18 +55,28 @@ onload = () => {
     }));
     for (const tag of svg.querySelectorAll('rect[rx="5"], rect[rx="6"]')) {
       const text = tag.nextElementSibling;
-      if (shown(tag) && text.getBBox().width > tag.getBBox().width) bad.push('wider than its box: ' + text.textContent);
+      if (!shown(tag)) continue;
+      if (text.getBBox().width > tag.getBBox().width) bad.push('wider than its box: ' + text.textContent);
+      for (const t of svg.querySelectorAll('text'))
+        if (t !== text && !t.getAttribute('opacity') && shown(t) && hit(t.getBBox(), tag.getBBox())) bad.push('under the tag: ' + t.textContent);
+      tagText = text;
     }
-    out[frame.id] = {bad, texts, smallest: Math.round(smallest * 100) / 100};
+    const axis = [...svg.querySelectorAll('text')].filter(t => {
+      const b = t.getBBox(), y = +t.getAttribute('y');
+      return shown(t) && t !== tagText && b.x + b.width / 2 > box.width - 64 && y > 82 && y < box.height - 20;
+    }).map(t => t.textContent);
+    out[frame.id] = {bad, texts, axis, smallest: Math.round(smallest * 100) / 100};
   }
   document.getElementById('result').textContent = JSON.stringify(out);
 };
 </script>"""
 
-def measure_charts(charts, width):
-    """{name: {bad: [layout problems], texts: [visible text], smallest: px}} at `width` px wide."""
+def measure_charts(charts, width, font=None):
+    """{name: {bad: [layout problems], texts: [visible text], axis: [numbers on the price axis], smallest: px}} at `width` px wide.
+    `font` replaces the sans-serif text, because viewers have different fonts."""
     frames = ""
+    swap = f"text:not([font-family*=monospace]){{font-family:{font}}}" if font else ""
     for name, svg in charts.items():
-        page = "<style>body{margin:0}svg{width:100%;height:auto;display:block}</style>" + svg
+        page = "<style>body{margin:0}svg{width:100%;height:auto;display:block}" + swap + "</style>" + svg
         frames += f'<iframe id="{name}" width="{width}" height="{round(width*430/920)}" srcdoc="{html_text.escape(page)}"></iframe>'
     return read_json(frames + MEASURE)

@@ -13,8 +13,8 @@ omitted from this log.
 ### Added
 
 - Phone text: shown narrower than 640 px, a chart switches to larger text (at
-  least 8 px on a 360 px screen, was 3.6 px). The desktop look is unchanged.
-- `eval/`: eight pass/fail cases run by `python3 eval/run.py` and the `check`
+  least 8 px on a 360 px screen, was 3.6 px).
+- `eval/`: thirteen pass/fail cases run by `python3 eval/run.py` and the `check`
   workflow, including real-browser layout checks and 360/390/1280 px
   screenshots.
 - Eval and large-task rules in `RULES.md`; `AGENTS.md` and `CLAUDE.md` point
@@ -22,6 +22,13 @@ omitted from this log.
 
 ### Changed
 
+- Cleaner chart design for all modes:
+  - The price axis is a square root from zero, marked `√ scale`, so one spike no
+    longer flattens the rest. Axis numbers are round (0, 50, 200, 500).
+  - The candle for today or this week is see-through until it is final.
+  - Volume bars remain only in `daily` mode. In `year` and `month` they repeated
+    the price.
+  - The OHLC readout, candle count and watermark are gone.
 - A rise from 0 is labelled `NEW` instead of `+0.0%`. A percentage from zero
   does not exist.
 - An unknown `MODE` now stops with an error. It used to draw the month chart.
@@ -31,8 +38,7 @@ omitted from this log.
 - A failed GitHub request (HTTP error, no network, timeout, unknown user, rate
   limit) stops with a one-line reason and what to check instead of a
   traceback, and the request has a 30-second limit. The previous chart is kept.
-- Long user names no longer overlap the OHLC readout. Other charts are
-  byte-identical.
+- Long user names no longer overlap other header text.
 
 ## [1.0.0] - 2026-12-14
 

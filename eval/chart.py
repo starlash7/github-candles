@@ -1,5 +1,5 @@
 """Load generate_chart.py with a fixed date so every eval run sees the same input."""
-import datetime, importlib.util, pathlib, tempfile, types
+import datetime, importlib.util, pathlib, re, tempfile, types
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -27,6 +27,13 @@ def render_svg(days=None, **options):
         chart.OUT = f"{tmp}/chart.svg"
         chart.main()
         return pathlib.Path(chart.OUT).read_text()
+
+def read_candles(svg, group="candles"):
+    """The bars in <g id="candles"> or <g id="volume">, left to right, as attribute dicts of numbers and text."""
+    found = re.search(rf'<g id="{group}">(.*?)</g>', svg, re.S)
+    if not found: return []
+    number = lambda v: float(v) if re.fullmatch(r"-?[\d.]+", v) else v
+    return [{k: number(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', bar)} for bar in re.findall(r"<rect[^>]*>", found[1])]
 
 def make_days(count, last="2026-12-24", length=365):
     """`count` is a number, or a function of the day index."""

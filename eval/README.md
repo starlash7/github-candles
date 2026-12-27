@@ -18,10 +18,15 @@ The exit code is 0 only when nothing failed and nothing was left unrun.
 | 04-wrong-mode-is-refused | A typo in `MODE` stops instead of drawing another chart | |
 | 05-charts-fit-on-screen | No overlapping or cut-off text in real Chrome; screenshots at 360/390/1280 px | |
 | 06-phone-text-is-readable | All text is at least 8 px at 328 px wide, nothing overlaps | |
-| 07-phone-keeps-the-key-numbers | Phones keep price, change, total, volume; desktops show no phone text | yes |
+| 07-phone-keeps-the-key-numbers | Phones and desktops both show price, change, total and scale, each only its own text | yes |
 | 08-rise-from-zero-says-new | No percentage is printed when the previous value is 0 | yes |
+| 09-one-spike-does-not-flatten-the-rest | An ordinary week stays visible next to a spike; heights follow the square root; the scale is named | |
+| 10-unfinished-candle-looks-unfinished | Only the last candle is see-through | |
+| 11-axis-uses-round-numbers | Axis numbers are 0 or 1, 2, 5 times a power of ten | |
+| 12-no-number-is-drawn-twice | Volume bars only in `daily`, no OHLC readout | |
+| 13-fits-with-wide-fonts | Nothing overlaps in a font about 15% wider than the Mac one, as on Linux | |
 
-Cases 05, 06 and 07 need Chrome. Without it they are `NOT RUN`, which is not a pass.
+Cases 05, 06, 07, 11 and 13 need Chrome. Without it they are `NOT RUN`, which is not a pass.
 Set `CHROME_PATH` if Chrome is not found. Screenshots go to `out/eval/` (not
 committed).
 

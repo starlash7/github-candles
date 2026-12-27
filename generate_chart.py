@@ -13,7 +13,7 @@ MODE     = os.environ.get("MODE", "year")
 OUT      = os.environ.get("OUT", "chart.svg")
 
 BG, FRAME   = "#0B0E11", "#1B2130"
-GRID, AXIS  = "#161C26", "#242B38"
+GRID        = "#161C26"
 TEXT, SUB   = "#EAECEF", "#6E7887"
 GREEN, RED  = "#0ECB81", "#F6465D"
 DAILY_N, DAILY_W = 180, 7
@@ -102,156 +102,103 @@ def rolling_candles(days, since, w=DAILY_W):
         prev = p
     return out
 
-def nice_ticks(lo, hi, count=4):
-    """Round axis bounds and a 1/2/5 x 10^k step covering [lo, hi]."""
-    raw = max(hi - lo, 1) / count
-    mag = 10 ** len(str(int(raw))) / 10
-    step = next(m * mag for m in (1, 2, 5, 10) if m * mag >= raw)
-    lo = int(lo // step) * step
-    hi = max(-int(-hi // step) * step, lo + step)
-    return lo, hi, [lo + step*k for k in range(1, int((hi-lo)/step) + 1)]
+def sqrt_ticks(hi, gap=0.15):
+    """0 and the 1/2/5 x 10^k values up to hi, at least `gap` of the axis apart on a square-root scale."""
+    out = [0]
+    for v in (m * 10**e for e in range(9) for m in (1, 2, 5)):
+        if v <= hi and v**.5 - out[-1]**.5 >= gap * hi**.5: out.append(v)
+    return out
 
 def render(cd, path, mode):
-    W, H = 920, 430
-    PL, AXIS_W, HEAD, VOL_H, XAX, GAP = 18, 64, 88, 56, 30, 12
-    plot_w  = W - PL - AXIS_W
-    price_h = H - HEAD - VOL_H - XAX - GAP
-    vol_top = HEAD + price_h + GAP
+    W, H, PAD, AXIS_W, TOP = 920, 430, 26, 64, 104
+    VOL_H, VOL_GAP = (44, 26) if mode == "daily" else (0, 0)  # elsewhere volume equals price
+    right, vol_bot = W - AXIS_W, H - 40
+    bot = vol_bot - VOL_H - VOL_GAP
 
-    n = len(cd)
-    hi   = max(max(c["h"] for c in cd), 1) * 1.15
+    n, last = len(cd), cd[-1]
+    hi   = max(max(c["h"] for c in cd), 1) * 1.12
     vmax = max(max(c["v"] for c in cd), 1)
-    slot = plot_w / max(n, 1)
-    bw   = slot * 0.7 if mode == "daily" else max(4, min(13, slot * 0.6))
+    slot = (right - PAD - 6) / n
+    bw   = min(20, slot * 0.72)
+    def y(v): return bot - (v/hi)**.5 * (bot-TOP)  # square root: one spike does not flatten the rest
+    def x(i): return PAD + slot*i + slot/2
+    def color(c): return GREEN if c["c"] >= c["o"] else RED
 
-    lo, ticks = 0, [hi*gv for gv in (0.25, 0.5, 0.75, 1.0)]
-    if mode == "daily":
-        lo, hi, ticks = nice_ticks(min(c["l"] for c in cd), max(c["h"] for c in cd) * 1.05)
-    def y(v):  return HEAD + price_h - ((v-lo)/(hi-lo))*price_h
-    def x(i):  return PL + slot*i + slot/2
-
-    last  = cd[-1]
     prevc = cd[-2]["c"] if n >= 2 else last["o"]
     chg   = last["c"] - prevc
-    up    = chg >= 0
+    col   = GREEN if chg >= 0 else RED
     pct   = "NEW" if chg and not prevc else f"{chg/max(prevc,1)*100:+.1f}%"  # no percentage from zero
-    pill_t = f"{chg:+} ({pct})"
-    lc    = GREEN if last["c"] >= last["o"] else RED
-    total = sum(c["v"] for c in cd)
-
-    if mode == "year":
-        tf_label = "1W · LAST 52W"
-        sum_label = ("52W", f"{total:,}")
-    elif mode == "daily":
-        tf_label = f"1D · {DAILY_W}D TOTAL · LAST {n}D"
-        sum_label = (f"{n}D", f"{total:,}")
-    else:
-        mname = datetime.date.today().strftime("%b %Y").upper()
-        tf_label = f"1D · {mname}"
-        sum_label = ("MTD", f"{total:,}")
-
-    s = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">']
-    s.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="14" fill="{BG}" stroke="{FRAME}"/>')
-
-    # header (a long name shrinks to stay clear of the OHLC readout; widths are px per character)
-    name, rx = GH_USER.upper(), W - AXIS_W - 12
-    room  = rx - (PL+8) - 12 - 7*len("O  H  L  C " + "".join(str(last[k]) for k in "ohlc"))
-    need  = sum(14.2 if ch in "MW" else 10.5 for ch in name) + 8*len(f" · CONTRIBUTIONS {tf_label}")
-    k     = min(1, room/need)
-    fit   = f' textLength="{room}"' if k < 1 else ""
-    s.append(f'<text class="wide" x="{PL+8}" y="34" font-family="{SANS}" font-size="{13*k:.3g}" font-weight="700" letter-spacing="{1.2*k:.2g}" fill="{TEXT}"{fit}>{name} · CONTRIBUTIONS'
-             f'<tspan fill="{SUB}" font-weight="500" letter-spacing="{0.6*k:.2g}">  {tf_label}</tspan></text>')
-    price_str = str(last["c"])
-    s.append(f'<text class="wide" x="{PL+8}" y="70" font-family="{MONO}" font-size="32" font-weight="800" fill="{GREEN if up else RED}" letter-spacing="-0.5">{price_str}</text>')
-    pill_x = PL + 8 + len(price_str)*20 + 14
-    pill_w = len(pill_t)*7.4 + 20
-    s.append(f'<rect class="wide" x="{pill_x}" y="50" width="{pill_w:.0f}" height="24" rx="6" fill="{GREEN if up else RED}" opacity="0.14"/>')
-    s.append(f'<text class="wide" x="{pill_x+pill_w/2:.0f}" y="66" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="700" fill="{GREEN if up else RED}">{pill_t}</text>')
-    s.append(f'<text class="wide" x="{rx}" y="34" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="0.3">'
-             f'<tspan fill="{SUB}">O</tspan> <tspan fill="{lc}">{last["o"]}</tspan>'
-             f'  <tspan fill="{SUB}">H</tspan> <tspan fill="{lc}">{last["h"]}</tspan>'
-             f'  <tspan fill="{SUB}">L</tspan> <tspan fill="{lc}">{last["l"]}</tspan>'
-             f'  <tspan fill="{SUB}">C</tspan> <tspan fill="{lc}">{last["c"]}</tspan></text>')
-    s.append(f'<text class="wide" x="{rx}" y="54" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="0.3">'
-             f'<tspan fill="{SUB}">{sum_label[0]}</tspan> <tspan fill="{TEXT}">{sum_label[1]}</tspan>'
-             f'  <tspan fill="{SUB}">CANDLES</tspan> <tspan fill="{TEXT}">{n}</tspan></text>')
-    s.append(f'<line x1="{PL}" y1="{HEAD-6}" x2="{W-PL}" y2="{HEAD-6}" stroke="{FRAME}" stroke-width="1"/>')
-
-    # watermark
-    s.append(f'<text x="{PL+plot_w/2}" y="{HEAD+price_h/2+12}" text-anchor="middle" font-family="{SANS}" font-size="38" font-weight="800" letter-spacing="6" fill="{TEXT}" opacity="0.035">{GH_USER.upper()}</text>')
-
-    # grid + right axis
-    for tv in ticks:
-        gy = y(tv)
-        s.append(f'<line x1="{PL}" y1="{gy:.1f}" x2="{PL+plot_w}" y2="{gy:.1f}" stroke="{GRID}" stroke-width="1"/>')
-        s.append(f'<text class="wide" x="{W-AXIS_W+10}" y="{gy+3.5:.1f}" font-family="{MONO}" font-size="10.5" fill="{SUB}">{tv:.0f}</text>')
-    s.append(f'<line x1="{W-AXIS_W}" y1="{HEAD-6}" x2="{W-AXIS_W}" y2="{vol_top+VOL_H}" stroke="{AXIS}" stroke-width="1"/>')
-
-    # last price tag
-    ly = y(last["c"])
-    s.append(f'<line x1="{PL}" y1="{ly:.1f}" x2="{W-AXIS_W}" y2="{ly:.1f}" stroke="{lc}" stroke-width="1" stroke-dasharray="2 4" opacity="0.55"/>')
-    s.append(f'<rect class="wide" x="{W-AXIS_W+4}" y="{ly-10:.1f}" width="{AXIS_W-14}" height="20" rx="5" fill="{lc}"/>')
-    s.append(f'<text class="wide" x="{W-AXIS_W+4+(AXIS_W-14)/2}" y="{ly+3.8:.1f}" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="800" fill="{BG}">{last["c"]}</text>')
-
-    # candles
-    for i, c in enumerate(cd):
-        cx, col = x(i), (GREEN if c["c"] >= c["o"] else RED)
-        top, bot = y(max(c["o"],c["c"])), y(min(c["o"],c["c"]))
-        if bot - top < 1.4: bot = top + 1.4
-        s.append(f'<line x1="{cx:.1f}" y1="{y(c["h"]):.1f}" x2="{cx:.1f}" y2="{y(c["l"]):.1f}" stroke="{col}" stroke-width="1"/>')
-        s.append(f'<rect x="{cx-bw/2:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{bot-top:.1f}" rx="1" fill="{col}"/>')
-
-    # volume
-    s.append(f'<text class="wide" x="{PL+8}" y="{vol_top+11}" font-family="{MONO}" font-size="10" letter-spacing="0.5" fill="{SUB}">VOL <tspan fill="{lc}">{last["v"]}</tspan></text>')
-    for i, c in enumerate(cd):
-        cx, col = x(i), (GREEN if c["c"] >= c["o"] else RED)
-        vh = (c["v"]/vmax)*(VOL_H-16)
-        s.append(f'<rect x="{cx-bw/2:.1f}" y="{vol_top+VOL_H-vh:.1f}" width="{bw:.1f}" height="{max(vh,1):.1f}" rx="1" fill="{col}" opacity="{0.7 if mode == "daily" else 0.42}"/>')
-
-    # x labels
+    total = f'{sum(c["v"] for c in cd):,}'
+    span  = {"year": f"Weekly · {n} weeks", "month": f"Daily · {last['key']:%B %Y}",
+             "daily": f"{DAILY_W}-day total · {n} days"}[mode]
+    ticks, ly = sqrt_ticks(hi), y(last["c"])
     if mode == "month":
-        labels = [(x(i), f'{c["key"].day:02d}') for i, c in enumerate(cd) if c["key"].day in (1,5,10,15,20,25,30)]
+        labels = [(x(i), c["key"].day) for i, c in enumerate(cd) if c["key"].day in (1,5,10,15,20,25,30)]
     else:
         labels, seen = [], set()
         for i, c in enumerate(cd):
-            m = c["key"].strftime("%b").upper()
+            m = c["key"].strftime("%b")
             if c["key"].day <= (7 if mode == "year" else 1) and m not in seen:
                 seen.add(m)
                 labels.append((x(i), m))
-    for lx, t in labels:
-        s.append(f'<text class="wide" x="{lx:.1f}" y="{H-12}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{SUB}">{t}</text>')
 
-    # phone text: replaces the desktop text when the image is shown narrower than 640px
-    def text(tx, ty, t, fill, anchor="start", size=23, more=f'font-family="{MONO}"'):
-        s.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}" font-size="{size}" fill="{fill}" {more}>{t}</text>')
-    def short(v): return f"{v:.0f}" if v < 9999.5 else f"{v/1000:.0f}K"
+    s = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">']
     s.append('<style>@media (max-width:640px){.wide{display:none}.phone{display:inline}}</style>')
-    s.append('<g class="phone" display="none">')
-    bold, char_w = f'font-family="{SANS}" font-weight="700"', 23*0.6
-    room  = W - 2*(PL+8)
-    name_w = sum(23 if ch in "MW" else 17 for ch in name)
-    side_w = 14.5*len(tf_label) + 12
-    title, title_w = name, name_w
-    if name_w + 210 + side_w <= room: title, title_w = f"{name} · CONTRIBUTIONS", name_w + 210
-    if title_w > room: bold += f' textLength="{room}" lengthAdjust="spacingAndGlyphs"'
-    text(PL+8, 34, title, TEXT, more=bold)
-    if title_w + side_w <= room: text(W-PL-8, 34, tf_label, SUB, "end", more=f'font-family="{SANS}"')
-    text(PL+8, 72, price_str, GREEN if up else RED, size=34, more=f'font-family="{MONO}" font-weight="800"')
-    px, pw = PL + 8 + len(price_str)*20.4 + 14, len(pill_t)*char_w + 20
-    s.append(f'<rect x="{px:.1f}" y="46" width="{pw:.1f}" height="32" rx="6" fill="{GREEN if up else RED}" opacity="0.14"/>')
-    text(px + pw/2, 70, pill_t, GREEN if up else RED, "middle", more=f'font-family="{MONO}" font-weight="700"')
-    text(W-PL-8, 70, f'<tspan fill="{SUB}">{sum_label[0]}</tspan> {sum_label[1]}', TEXT, "end")
-    for tv in ticks:
-        ty = max(y(tv) + 8, HEAD + 14)
-        if abs(ty - 8 - ly) > 28: text(W-AXIS_W/2, ty, short(tv), SUB, "middle")
-    s.append(f'<rect x="{W-AXIS_W+2}" y="{ly-16:.1f}" width="{AXIS_W-4}" height="32" rx="5" fill="{lc}"/>')
-    text(W-AXIS_W/2, ly + 8, short(last["c"]), BG, "middle", more=f'font-family="{MONO}" font-weight="800"')
-    text(PL+8, vol_top + 10, f'VOL <tspan fill="{lc}">{last["v"]}</tspan>', SUB)
-    for lx, t in labels: text(max(lx, PL + 4 + len(t)*char_w/2), H-9, t, SUB, "middle")
-    s.append('</g>')
+    s.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="14" fill="{BG}" stroke="{FRAME}"/>')
 
-    s.append('</svg>')
-    with open(path,"w") as f: f.write("\n".join(s))
+    # grid + last price line
+    for tv in ticks:
+        s.append(f'<line x1="{PAD}" y1="{y(tv):.1f}" x2="{right}" y2="{y(tv):.1f}" stroke="{GRID}"/>')
+    s.append(f'<line x1="{PAD}" y1="{ly:.1f}" x2="{right}" y2="{ly:.1f}" stroke="{col}" stroke-dasharray="2 4" opacity="0.55"/>')
+
+    # candles: the last one is still running, so it is see-through
+    s.append('<g id="candles">')
+    for i, c in enumerate(cd):
+        top, h = y(c["h"]), max(y(c["l"]) - y(c["h"]), 2)
+        look = f'fill="{color(c)}"'
+        if i == n-1: look += f' fill-opacity="0.25" stroke="{color(c)}" stroke-width="{min(2, bw/4):.1f}"'
+        s.append(f'<rect x="{x(i)-bw/2:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="{min(3, bw/4):.1f}" {look}/>')
+    s.append('</g>')
+    if VOL_H:
+        s.append('<g id="volume">')
+        for i, c in enumerate(cd):
+            h = (c["v"]/vmax)**.5 * VOL_H
+            s.append(f'<rect x="{x(i)-bw/2:.1f}" y="{vol_bot-h:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{SUB}" opacity="0.6"/>')
+        s.append('</g>')
+
+    # text, once for wide images and once, larger, for images narrower than 640px
+    def text(tx, ty, t, fill, size, anchor="start", weight=500, font=SANS, more=""):
+        s.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}" font-family="{font}" font-size="{size}" font-weight="{weight}" fill="{fill}"{more}>{t}</text>')
+    def text_layer(phone):
+        base, small = (23, 23) if phone else (14, 11)
+        def width(t, em): return base * sum(em*1.35 if ch in "mwMW" else em for ch in t)
+        # name, then as much of the span as fits; the scale is always named, a very long name is squeezed
+        room = W - 2*PAD - (0 if phone else 110)
+        note = next((t for t in (f"{span} · √ scale", "√ scale") if width(GH_USER, .62) + width(t, .52) + 20 <= room), "√ scale")
+        free = room - width(note, .65) - 20  # wide-font estimates, so the name also fits on Linux
+        fit  = f' textLength="{free:.0f}" lengthAdjust="spacingAndGlyphs"' if width(GH_USER, .72) > free else ""
+        text(PAD, 36, f'<tspan{fit}>{GH_USER}</tspan>' + ("" if phone else f'<tspan dx="8" font-weight="500" fill="{SUB}">{note}</tspan>'), TEXT, base, weight=700)
+        if phone: text(W-PAD, 36, note, SUB, base, "end")
+        text(PAD, 76, f'{last["c"]:,}<tspan dx="12" font-size="{23 if phone else 15}" font-weight="600" fill="{col}">{chg:+,} ({pct})</tspan>', TEXT, 34, weight=700)
+        if phone: text(W-PAD, 76, f'<tspan fill="{SUB}" font-weight="500">Total</tspan> {total}', TEXT, base, "end", 600)
+        else:
+            text(W-PAD, 36, "Contributions", SUB, 12, "end")
+            text(W-PAD, 58, total, TEXT, 16, "end", 600)
+        # axis
+        tag_h, mid = (32, right + AXIS_W/2) if phone else (22, right + AXIS_W/2 - 2)
+        def short(v): return f"{v/1000:.0f}K" if v >= 10000 else f"{v}"
+        for tv in ticks:
+            if abs(y(tv) - ly) > (tag_h + small)/2: text(mid, y(tv) + small*.36, short(tv), SUB, small, "middle", font=MONO)
+        s.append(f'<rect x="{right+2}" y="{ly-tag_h/2:.1f}" width="{AXIS_W-8}" height="{tag_h}" rx="6" fill="{col}"/>')
+        text(right + AXIS_W/2 - 2, ly + (8 if phone else 4.3), short(last["c"]), BG, base if phone else 12, "middle", 700, MONO)
+        if VOL_H: text(PAD, vol_bot - VOL_H - 5, f'Vol <tspan fill="{TEXT}">{last["v"]:,}</tspan>', SUB, small)
+        for lx, t in labels: text(max(lx, PAD + len(str(t))*small*.3), H - 15, t, SUB, small, "middle")
+    s.append('<g class="wide">')
+    text_layer(phone=False)
+    s.append('</g>\n<g class="phone" display="none">')
+    text_layer(phone=True)
+    s.append('</g>\n</svg>')
+    with open(path, "w", encoding="utf-8") as f: f.write("\n".join(s))
 
 def main():
     if MODE not in ("year", "month", "daily"):
