@@ -71,10 +71,12 @@ onload = () => {
 };
 </script>"""
 
-def measure_charts(charts, width):
-    """{name: {bad: [layout problems], texts: [visible text], axis: [numbers on the price axis], smallest: px}} at `width` px wide."""
+def measure_charts(charts, width, font=None):
+    """{name: {bad: [layout problems], texts: [visible text], axis: [numbers on the price axis], smallest: px}} at `width` px wide.
+    `font` replaces the sans-serif text, because viewers have different fonts."""
     frames = ""
+    swap = f"text:not([font-family*=monospace]){{font-family:{font}}}" if font else ""
     for name, svg in charts.items():
-        page = "<style>body{margin:0}svg{width:100%;height:auto;display:block}</style>" + svg
+        page = "<style>body{margin:0}svg{width:100%;height:auto;display:block}" + swap + "</style>" + svg
         frames += f'<iframe id="{name}" width="{width}" height="{round(width*430/920)}" srcdoc="{html_text.escape(page)}"></iframe>'
     return read_json(frames + MEASURE)

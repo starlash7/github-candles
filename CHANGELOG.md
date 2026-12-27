@@ -14,7 +14,7 @@ omitted from this log.
 
 - Phone text: shown narrower than 640 px, a chart switches to larger text (at
   least 8 px on a 360 px screen, was 3.6 px).
-- `eval/`: twelve pass/fail cases run by `python3 eval/run.py` and the `check`
+- `eval/`: thirteen pass/fail cases run by `python3 eval/run.py` and the `check`
   workflow, including real-browser layout checks and 360/390/1280 px
   screenshots.
 - Eval and large-task rules in `RULES.md`; `AGENTS.md` and `CLAUDE.md` point

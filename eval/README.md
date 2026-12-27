@@ -24,8 +24,9 @@ The exit code is 0 only when nothing failed and nothing was left unrun.
 | 10-unfinished-candle-looks-unfinished | Only the last candle is see-through | |
 | 11-axis-uses-round-numbers | Axis numbers are 0 or 1, 2, 5 times a power of ten | |
 | 12-no-number-is-drawn-twice | Volume bars only in `daily`, no OHLC readout | |
+| 13-fits-with-wide-fonts | Nothing overlaps in a font about 15% wider than the Mac one, as on Linux | |
 
-Cases 05, 06, 07 and 11 need Chrome. Without it they are `NOT RUN`, which is not a pass.
+Cases 05, 06, 07, 11 and 13 need Chrome. Without it they are `NOT RUN`, which is not a pass.
 Set `CHROME_PATH` if Chrome is not found. Screenshots go to `out/eval/` (not
 committed).
 
