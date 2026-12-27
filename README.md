@@ -30,12 +30,14 @@ Featured in [awesome-github-profile-readme](https://github.com/abhisheknaiidu/aw
 |---------------|---------|
 | 🟢 Green candle | You committed more than the previous period |
 | 🔴 Red candle | You committed less |
-| Volume bars | Raw commit count |
+| See-through candle | Today or this week, still running |
+| `√ scale` | Square-root price axis, so one spike does not flatten the rest |
+| Gray bars (daily view) | That day's commits, also on a square-root scale |
 | Last-price tag | Your latest period's commits |
-| `52W` / `MTD` | Total contributions in range |
+| Contributions / Total | Total contributions in range |
 | `NEW` | Up from zero, so there is no percentage |
 
-Exchange-grade UI: OHLC readout, right-side price axis, last-price line, Binance-style palette. On phones the text grows so it stays readable. No stats cards. No trophies. Just price action.
+Clean trading-app look: right-side price axis with round numbers, last-price line, Binance-style palette. On phones the text grows so it stays readable. No stats cards. No trophies. Just price action.
 
 ## Quick start (2 minutes)
 

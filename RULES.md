@@ -22,6 +22,8 @@ These rules apply to the whole repository, for humans and coding agents alike.
   it is the trailing 7-day total; volume is the day's own count.
 - Never synthesize wicks, intraday highs/lows, or any value not derived from
   real contribution counts. Derived indicators (e.g. moving averages) are fine.
+- The price axis is a square root from zero. The chart must always say
+  `√ scale`, because a reader assumes a linear axis.
 - Mock data is only for local runs and CI checks without a token. Never commit
   a mock-generated chart.
 
@@ -35,6 +37,7 @@ These rules apply to the whole repository, for humans and coding agents alike.
 
 ## Design
 
+- Do not draw the same number twice. The unfinished candle stays see-through.
 - Exchange-style dark UI using the palette constants in `generate_chart.py`.
 - New colors must sit with the existing palette and stay legible on `BG`.
 - Check each changed SVG visually before opening a PR.
