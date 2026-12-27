@@ -4,7 +4,7 @@ python3 eval/run.py        all cases
 python3 eval/run.py 03     cases whose file name contains "03"
 Exit code: 0 only when nothing failed and nothing was left unrun.
 """
-import contextlib, importlib.util, io, pathlib, sys, traceback
+import concurrent.futures, contextlib, importlib.util, io, pathlib, sys, traceback
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -38,8 +38,9 @@ def main():
     paths = [p for p in sorted((HERE / "cases").glob("*.py")) if want in p.stem]
     if not paths: sys.exit(f"no case matches {want!r}")
     results = []
-    for path in paths:
-        status, critical, details = run_case(path)
+    with concurrent.futures.ProcessPoolExecutor(4) as pool:  # one process per case, so cases cannot affect each other
+        outcomes = list(pool.map(run_case, paths))
+    for path, (status, critical, details) in zip(paths, outcomes):
         results.append((status, critical))
         print(f"{status:8}{path.stem}{' [critical]' if critical else ''}")
         for line in details: print(f"        {line}")
