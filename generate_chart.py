@@ -175,8 +175,8 @@ def render(cd, path, mode):
         # name, then as much of the span as fits; the scale is always named, a very long name is squeezed
         room = W - 2*PAD - (0 if phone else 110)
         note = next((t for t in (f"{span} · √ scale", "√ scale") if width(GH_USER, .62) + width(t, .52) + 20 <= room), "√ scale")
-        free = room - width(note, .52) - 20
-        fit  = f' textLength="{free:.0f}" lengthAdjust="spacingAndGlyphs"' if width(GH_USER, .62) > free else ""
+        free = room - width(note, .65) - 20  # wide-font estimates, so the name also fits on Linux
+        fit  = f' textLength="{free:.0f}" lengthAdjust="spacingAndGlyphs"' if width(GH_USER, .72) > free else ""
         text(PAD, 36, f'<tspan{fit}>{GH_USER}</tspan>' + ("" if phone else f'<tspan dx="8" font-weight="500" fill="{SUB}">{note}</tspan>'), TEXT, base, weight=700)
         if phone: text(W-PAD, 36, note, SUB, base, "end")
         text(PAD, 76, f'{last["c"]:,}<tspan dx="12" font-size="{23 if phone else 15}" font-weight="600" fill="{col}">{chg:+,} ({pct})</tspan>', TEXT, 34, weight=700)

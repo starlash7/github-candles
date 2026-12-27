@@ -6,3 +6,4 @@ ts	phase	decision	why	evidence	result
 2026-12-27	eval	All three hashes in case 02 changed	Intended redesign of every mode	eval cases 05 to 12 check the new design	verified
 2026-12-27	eval	Case 11 now counts the last-price tag as an axis number	With a peak of 1 and a last value of 0 the tag replaces the 0 tick, so one tick plus the tag is complete	month-peak-1	corrected
 2026-12-27	verify	Safari and the GitHub app	Only Chrome is available to the evals	none	open
+2026-12-27	verify	Decide squeezing with wide-font widths; add case 13	CI on Linux overlapped a 39-character name with √ scale on a phone	eval case 13; https://github.com/starlash7/github-candles/pull/10	fixed
