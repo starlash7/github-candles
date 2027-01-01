@@ -2,81 +2,37 @@
 <style>@media (max-width:640px){.wide{display:none}.phone{display:inline}}</style>
 <rect x="0.5" y="0.5" width="919" height="429" rx="14" fill="#0B0E11" stroke="#1B2130"/>
 <line x1="26" y1="390.0" x2="856" y2="390.0" stroke="#161C26"/>
-<line x1="26" y1="338.5" x2="856" y2="338.5" stroke="#161C26"/>
-<line x1="26" y1="274.8" x2="856" y2="274.8" stroke="#161C26"/>
-<line x1="26" y1="227.0" x2="856" y2="227.0" stroke="#161C26"/>
-<line x1="26" y1="159.5" x2="856" y2="159.5" stroke="#161C26"/>
-<line x1="26" y1="292.2" x2="856" y2="292.2" stroke="#F6465D" stroke-dasharray="2 4" opacity="0.55"/>
+<line x1="26" y1="346.7" x2="856" y2="346.7" stroke="#161C26"/>
+<line x1="26" y1="293.2" x2="856" y2="293.2" stroke="#161C26"/>
+<line x1="26" y1="173.6" x2="856" y2="173.6" stroke="#161C26"/>
+<line x1="26" y1="119.8" x2="856" y2="119.8" stroke="#0ECB81" stroke-dasharray="2 4" opacity="0.55"/>
 <g id="candles">
-<rect x="29.7" y="324.8" width="19.1" height="22.1" rx="3.0" fill="#F6465D"/>
-<rect x="56.3" y="346.9" width="19.1" height="10.5" rx="3.0" fill="#F6465D"/>
-<rect x="82.9" y="357.4" width="19.1" height="32.6" rx="3.0" fill="#F6465D"/>
-<rect x="109.5" y="390.0" width="19.1" height="2.0" rx="3.0" fill="#0ECB81"/>
-<rect x="136.0" y="373.7" width="19.1" height="16.3" rx="3.0" fill="#0ECB81"/>
-<rect x="162.6" y="367.0" width="19.1" height="6.8" rx="3.0" fill="#0ECB81"/>
-<rect x="189.2" y="367.0" width="19.1" height="23.0" rx="3.0" fill="#F6465D"/>
-<rect x="215.8" y="361.8" width="19.1" height="28.2" rx="3.0" fill="#0ECB81"/>
-<rect x="242.4" y="315.3" width="19.1" height="46.5" rx="3.0" fill="#0ECB81"/>
-<rect x="268.9" y="310.2" width="19.1" height="5.2" rx="3.0" fill="#0ECB81"/>
-<rect x="295.5" y="310.2" width="19.1" height="33.7" rx="3.0" fill="#F6465D"/>
-<rect x="322.1" y="343.9" width="19.1" height="29.8" rx="3.0" fill="#F6465D"/>
-<rect x="348.7" y="373.7" width="19.1" height="16.3" rx="3.0" fill="#F6465D"/>
-<rect x="375.3" y="277.1" width="19.1" height="112.9" rx="3.0" fill="#0ECB81"/>
-<rect x="401.9" y="277.1" width="19.1" height="80.3" rx="3.0" fill="#F6465D"/>
-<rect x="428.4" y="357.4" width="19.1" height="32.6" rx="3.0" fill="#F6465D"/>
-<rect x="455.0" y="361.8" width="19.1" height="28.2" rx="3.0" fill="#0ECB81"/>
-<rect x="481.6" y="261.7" width="19.1" height="100.1" rx="3.0" fill="#0ECB81"/>
-<rect x="508.2" y="220.6" width="19.1" height="41.0" rx="3.0" fill="#0ECB81"/>
-<rect x="534.8" y="220.6" width="19.1" height="29.2" rx="3.0" fill="#F6465D"/>
-<rect x="561.3" y="204.2" width="19.1" height="45.6" rx="3.0" fill="#0ECB81"/>
-<rect x="587.9" y="187.1" width="19.1" height="17.1" rx="3.0" fill="#0ECB81"/>
-<rect x="614.5" y="172.0" width="19.1" height="15.1" rx="3.0" fill="#0ECB81"/>
-<rect x="641.1" y="119.8" width="19.1" height="52.2" rx="3.0" fill="#0ECB81"/>
-<rect x="667.7" y="119.8" width="19.1" height="65.4" rx="3.0" fill="#F6465D"/>
-<rect x="694.2" y="185.2" width="19.1" height="26.3" rx="3.0" fill="#F6465D"/>
-<rect x="720.8" y="211.5" width="19.1" height="119.8" rx="3.0" fill="#F6465D"/>
-<rect x="747.4" y="221.4" width="19.1" height="109.8" rx="3.0" fill="#0ECB81"/>
-<rect x="774.0" y="221.4" width="19.1" height="112.1" rx="3.0" fill="#F6465D"/>
-<rect x="800.6" y="174.4" width="19.1" height="159.1" rx="3.0" fill="#0ECB81"/>
-<rect x="827.1" y="174.4" width="19.1" height="117.8" rx="3.0" fill="#F6465D" fill-opacity="0.25" stroke="#F6465D" stroke-width="2.0"/>
+<rect x="428.0" y="119.8" width="20.0" height="65.0" rx="3.0" fill="#0ECB81" fill-opacity="0.25" stroke="#0ECB81" stroke-width="2.0"/>
 </g>
 <g class="wide">
-<text x="26.0" y="36.0" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="700" fill="#EAECEF"><tspan>starlash7</tspan><tspan dx="8" font-weight="500" fill="#6E7887">Daily · December 2026 · √ scale</tspan></text>
-<text x="26.0" y="76.0" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="34" font-weight="700" fill="#EAECEF">36<tspan dx="12" font-size="15" font-weight="600" fill="#F6465D">-139 (-79.4%)</tspan></text>
+<text x="26.0" y="36.0" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="700" fill="#EAECEF"><tspan>starlash7</tspan><tspan dx="8" font-weight="500" fill="#6E7887">Daily · January 2027 · √ scale</tspan></text>
+<text x="26.0" y="76.0" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="34" font-weight="700" fill="#EAECEF">78<tspan dx="12" font-size="15" font-weight="600" fill="#0ECB81">+33 (+73.3%)</tspan></text>
 <text x="894.0" y="36.0" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="12" font-weight="500" fill="#6E7887">Contributions</text>
-<text x="894.0" y="58.0" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="600" fill="#EAECEF">1,730</text>
+<text x="894.0" y="58.0" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="600" fill="#EAECEF">78</text>
 <text x="886.0" y="394.0" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#6E7887">0</text>
-<text x="886.0" y="342.4" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#6E7887">10</text>
-<text x="886.0" y="278.7" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#6E7887">50</text>
-<text x="886.0" y="231.0" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#6E7887">100</text>
-<text x="886.0" y="163.5" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#6E7887">200</text>
-<rect x="858" y="281.2" width="56" height="22" rx="6" fill="#F6465D"/>
-<text x="886.0" y="296.5" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#0B0E11">36</text>
-<text x="39.3" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="500" fill="#6E7887">1</text>
-<text x="145.6" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="500" fill="#6E7887">5</text>
-<text x="278.5" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="500" fill="#6E7887">10</text>
-<text x="411.4" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="500" fill="#6E7887">15</text>
-<text x="544.3" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="500" fill="#6E7887">20</text>
-<text x="677.2" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="500" fill="#6E7887">25</text>
-<text x="810.1" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="500" fill="#6E7887">30</text>
+<text x="886.0" y="350.7" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#6E7887">2</text>
+<text x="886.0" y="297.2" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#6E7887">10</text>
+<text x="886.0" y="177.6" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#6E7887">50</text>
+<rect x="858" y="108.8" width="56" height="22" rx="6" fill="#0ECB81"/>
+<text x="886.0" y="124.1" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#0B0E11">78</text>
+<text x="438.0" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="500" fill="#6E7887">1</text>
 </g>
 <g class="phone" display="none">
 <text x="26.0" y="36.0" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="700" fill="#EAECEF"><tspan>starlash7</tspan></text>
-<text x="894.0" y="36.0" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">Daily · December 2026 · √ scale</text>
-<text x="26.0" y="76.0" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="34" font-weight="700" fill="#EAECEF">36<tspan dx="12" font-size="23" font-weight="600" fill="#F6465D">-139 (-79.4%)</tspan></text>
-<text x="894.0" y="76.0" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="600" fill="#EAECEF"><tspan fill="#6E7887" font-weight="500">Total</tspan> 1,730</text>
+<text x="894.0" y="36.0" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">Daily · January 2027 · √ scale</text>
+<text x="26.0" y="76.0" text-anchor="start" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="34" font-weight="700" fill="#EAECEF">78<tspan dx="12" font-size="23" font-weight="600" fill="#0ECB81">+33 (+73.3%)</tspan></text>
+<text x="894.0" y="76.0" text-anchor="end" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="600" fill="#EAECEF"><tspan fill="#6E7887" font-weight="500">Total</tspan> 78</text>
 <text x="888.0" y="398.3" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="500" fill="#6E7887">0</text>
-<text x="888.0" y="346.7" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="500" fill="#6E7887">10</text>
-<text x="888.0" y="235.3" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="500" fill="#6E7887">100</text>
-<text x="888.0" y="167.8" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="500" fill="#6E7887">200</text>
-<rect x="858" y="276.2" width="56" height="32" rx="6" fill="#F6465D"/>
-<text x="886.0" y="300.2" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="700" fill="#0B0E11">36</text>
-<text x="39.3" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">1</text>
-<text x="145.6" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">5</text>
-<text x="278.5" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">10</text>
-<text x="411.4" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">15</text>
-<text x="544.3" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">20</text>
-<text x="677.2" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">25</text>
-<text x="810.1" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">30</text>
+<text x="888.0" y="355.0" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="500" fill="#6E7887">2</text>
+<text x="888.0" y="301.5" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="500" fill="#6E7887">10</text>
+<text x="888.0" y="181.9" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="500" fill="#6E7887">50</text>
+<rect x="858" y="103.8" width="56" height="32" rx="6" fill="#0ECB81"/>
+<text x="886.0" y="127.8" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="700" fill="#0B0E11">78</text>
+<text x="438.0" y="415.0" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" font-weight="500" fill="#6E7887">1</text>
 </g>
 </svg>
